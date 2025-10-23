@@ -39,7 +39,7 @@ class PageController extends Controller
         // Simpan ke session
         session(['is_loggedin' => true, 'username_user' => $credentials['username']]);
 
-        return to_route('dashboard');
+        return to_route('dashboard', ['username' => $credentials['username']]);
     }
 
     public function dashboard(Request $request)
